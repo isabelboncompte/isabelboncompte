@@ -122,7 +122,7 @@ export default {
         {{ t('shop.note') }}
       </p>
       <p class="intro-contact">
-        {{ t('shop.contact') }} <a href="mailto:info@isabelboncompte.com">info@isabelboncompte.com</a>
+        {{ t('shop.contact') }} <a href="mailto:isabelboncomptecreacio@gmail.com">isabelboncomptecreacio@gmail.com</a>
       </p>
     </header>
 

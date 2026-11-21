@@ -31,7 +31,7 @@ export default {
         <div class="peu-col">
           <h3 class="peu-label">{{ t('footer.contacte') }}</h3>
           <p>
-            <a class="peu-link" href="mailto:info@isabelboncompte.com">info@isabelboncompte.com</a>
+            <a class="peu-link" href="mailto:isabelboncomptecreacio@gmail.com">isabelboncomptecreacio@gmail.com</a>
           </p>
         </div>
         <div class="peu-col">
