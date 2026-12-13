@@ -67,7 +67,7 @@ const KIND = {paper: "paper blanc", dark: "paper negre", painting: "pintura / ob
 let dec = JSON.parse(localStorage.getItem(KEY) || "{}");
 let i = 0, flip = false, held = false;
 const $ = id => document.getElementById(id);
-const src = (n, t) => "img/" + String(n).padStart(3, "0") + t + ".jpg";
+const src = (n, t) => "img/" + String(n).padStart(3, "0") + t + ".jpg?v=2";
 const sections = [...new Set(ITEMS.map(x => x.section))];
 $("section").innerHTML = sections.map(s => `<option>${s}</option>`).join("");
 function save() { localStorage.setItem(KEY, JSON.stringify(dec)); }
