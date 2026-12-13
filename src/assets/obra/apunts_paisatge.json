@@ -1,4 +1,202 @@
 [
+    {
+      "image": "/assets/obra/Apunts paisatge/Camps d'ordi.jpg",
+      "size": {
+        "width": 150,
+        "height": 100,
+        "depth": null
+      },
+      "technique": "Oli sobre llenç",
+      "year": 2026,
+      "name": "Camps d'ordi"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/La Segarra km 0 (oli).jpg",
+      "size": {
+        "width": 73,
+        "height": 51,
+        "depth": null
+      },
+      "technique": "Oli sobre llenç",
+      "year": 2026,
+      "name": "La Segarra km 0"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Camps a la tarda.jpg",
+      "size": {
+        "width": 74,
+        "height": 24,
+        "depth": null
+      },
+      "technique": "Oli sobre cartró",
+      "year": 2025,
+      "name": "Camps a la tarda"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Indústria.jpg",
+      "size": {
+        "width": 28,
+        "height": 28,
+        "depth": null
+      },
+      "technique": "Oli sobre tablex",
+      "year": 2025,
+      "name": "Indústria"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Florejacs (2025).jpg",
+      "size": {
+        "width": 28,
+        "height": 28,
+        "depth": null
+      },
+      "technique": "Oli sobre tablex",
+      "year": 2025,
+      "name": "Florejacs"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Pelagalls.jpg",
+      "size": {
+        "width": 28,
+        "height": 28,
+        "depth": null
+      },
+      "technique": "Oli sobre tablex",
+      "year": 2025,
+      "name": "Pelagalls"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Partió (oli).jpg",
+      "size": {
+        "width": 28,
+        "height": 28,
+        "depth": null
+      },
+      "technique": "Oli sobre fusta",
+      "year": 2025,
+      "name": "Partió"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Dipòsit.jpg",
+      "size": {
+        "width": 37,
+        "height": 52,
+        "depth": null
+      },
+      "technique": "Oli sobre cartró",
+      "year": 2025,
+      "name": "Dipòsit"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Alguns camps rossos.jpg",
+      "size": {
+        "width": 51,
+        "height": 35,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Alguns camps rossos"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Partió (aquarel·la).jpg",
+      "size": {
+        "width": 51,
+        "height": 35,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Partió"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Verdejant.jpg",
+      "size": {
+        "width": 51,
+        "height": 35,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2025,
+      "name": "Verdejant"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Capvespre als camps.jpg",
+      "size": {
+        "width": 34,
+        "height": 25,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Capvespre als camps"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Pleta de les Pallargues (25x34).jpg",
+      "size": {
+        "width": 34,
+        "height": 25,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Pleta de les Pallargues"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Roques planes (25x34).jpg",
+      "size": {
+        "width": 34,
+        "height": 25,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Roques planes"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Pleta de les Pallargues (14x21).jpg",
+      "size": {
+        "width": 21,
+        "height": 14,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Pleta de les Pallargues"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Roques planes (14x21).jpg",
+      "size": {
+        "width": 21,
+        "height": 14,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Roques planes"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/Roques planes II.jpg",
+      "size": {
+        "width": 21,
+        "height": 14,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "Roques planes II"
+    },
+    {
+      "image": "/assets/obra/Apunts paisatge/La Segarra km 0 (aquarel·la).jpg",
+      "size": {
+        "width": 21,
+        "height": 14,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "La Segarra km 0"
+    },
       {
         "image": "/assets/obra/Apunts paisatge/Pont Vell.jpg",
         "size": {

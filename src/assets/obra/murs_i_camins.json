@@ -1,5 +1,27 @@
 [
     {
+      "image": "/assets/obra/Murs i camins/Camí (Els Plans de Sió).jpg",
+      "size": {
+        "width": "28",
+        "height": "28",
+        "depth": null
+      },
+      "technique": "Oli sobre fusta",
+      "year": 2025,
+      "name": "Camí (Els Plans de Sió)"
+    },
+    {
+      "image": "/assets/obra/Murs i camins/Cementiri de les Pallargues.jpg",
+      "size": {
+        "width": "28",
+        "height": "28",
+        "depth": null
+      },
+      "technique": "Oli sobre tablex",
+      "year": 2025,
+      "name": "Cementiri de les Pallargues"
+    },
+    {
       "image": "/assets/obra/Murs i camins/Marge de pedra seca.jpg",
       "size": {
         "width": "24",

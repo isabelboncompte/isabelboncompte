@@ -1,5 +1,56 @@
 [
     {
+      "image": "/assets/obra/Natures Mortes/2 codonys.jpg",
+      "size": {
+        "width": "52",
+        "height": "37",
+        "depth": null
+      },
+      "technique": "Oli sobre cartró",
+      "year": 2006,
+      "name": "2 codonys"
+    },
+    {
+      "image": "/assets/obra/Natures Mortes/Codonys i carabassa.jpg",
+      "size": {
+        "width": "52",
+        "height": "37",
+        "depth": null
+      },
+      "technique": "Oli sobre cartró",
+      "year": 2026,
+      "name": "Codonys i carabassa"
+    },
+    {
+      "image": "/assets/obra/Natures Mortes/Codonys i carabassa (detall).jpg",
+      "size": null,
+      "technique": "Oli sobre cartró",
+      "year": 2026,
+      "name": "Codonys i carabassa (detall)"
+    },
+    {
+      "image": "/assets/obra/Natures Mortes/3 codonys.jpg",
+      "size": {
+        "width": "14",
+        "height": "14",
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "3 codonys"
+    },
+    {
+      "image": "/assets/obra/Natures Mortes/5 codonys.jpg",
+      "size": {
+        "width": "20",
+        "height": "20",
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "5 codonys"
+    },
+    {
       "image": "/assets/obra/Natures Mortes/Copa.jpg",
       "size": {
         "width": "20",
