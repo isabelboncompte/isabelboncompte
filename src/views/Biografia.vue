@@ -1,6 +1,6 @@
 <template>
   <div class="bio">
-    <h1 class="title is-1 has-text-centered mt-6">{{ t('bio.title') }}</h1>
+    <h1 class="page-title">{{ t('bio.title') }}</h1>
 
     <div class="bio-content">
       <section v-for="section in sections" :key="section.label">

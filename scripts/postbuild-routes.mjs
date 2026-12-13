@@ -13,6 +13,7 @@ const routes = [
   { path: '/', title: 'Isabel Boncompte — Pintura i Ceràmica', desc: "Isabel Boncompte — pintura (retrat i natura) i ceràmica feta al torn. Peces úniques disponibles a la botiga." },
   { path: '/ceramica', title: 'Botiga de ceràmica — Isabel Boncompte', desc: "Peces úniques de ceràmica fetes al torn: bols, gerros, plats i pots. Es venen exclusivament a la botiga." },
   { path: '/biografia', title: 'Biografia — Isabel Boncompte', desc: "Trajectòria, exposicions, publicacions i premis d'Isabel Boncompte." },
+  { path: '/obra', title: 'Obra — Isabel Boncompte', desc: "Sèries de pintura, dibuix i ceràmica d'Isabel Boncompte." },
   ...Object.entries(series).map(([slug, s]) => ({
     path: `/obra/${slug}`,
     title: `${s.title} — Isabel Boncompte`,

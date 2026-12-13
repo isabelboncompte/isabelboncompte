@@ -2,7 +2,7 @@
   <div>
     <div>
       <div class="row">
-        <h1 class="title">{{ title }}</h1>
+        <h1 class="page-title">{{ title }}</h1>
         <button
           v-if="!isPhoneScreen"
           class="style-toggle-btn"
@@ -23,10 +23,8 @@
           <span v-if="style === 'grid'" class="image-name">{{ image.name }}</span>
         </router-link>
         <div v-if="style === 'vertical'" class="vertical-text">
-          <h6 class="title is-4 image-title" v-if="image && image.name">{{ image.name }}</h6>
-          <p class="image-description" v-if="image.year">{{ t('gallery.any') }}: {{ image.year }}</p>
-          <p class="image-description" v-if="image.technique">{{ t('gallery.tecnica') }}: {{ tTechnique(image.technique) }}</p>
-          <p class="image-description" v-if="image.size">{{ t('gallery.mida') }}: {{ image.size.height }} x {{ image.size.width }}</p>
+          <h2 class="image-title" v-if="image && image.name">{{ image.name }}</h2>
+          <p class="image-description" v-if="meta(image)">{{ meta(image) }}</p>
         </div>
       </div>
 
@@ -82,6 +80,10 @@ export default {
       // JSON paths look like "/assets/obra/Botànica/Rosella.jpg"
       return optimized[`..${imagePath}`];
     },
+    meta(image) {
+      const size = image.size && `${image.size.height} × ${image.size.width} cm`
+      return [image.year, tTechnique(image.technique), size].filter(Boolean).join(' · ')
+    },
     toggleStyle() {
       this.style = this.style === 'grid' ? 'vertical' : 'grid';
       this.iconName = this.iconName === 'fa-solid fa-th-large' ? 'fa-solid fa-th-list' : 'fa-solid fa-th-large';
@@ -101,10 +103,14 @@ export default {
 </script>
 
 <style scoped>
-.title {
-  font-size: 2rem;
-  letter-spacing: 0.02em;
-  margin: 2rem auto 1.5rem;
+.page-title {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .page-title {
+    padding-left: 44px;
+  }
 }
 
 .gallery {
@@ -135,8 +141,8 @@ export default {
 }
 
 .vertical-text {
-  margin-top: 24px;
-  margin-bottom: 32px;
+  margin-top: 12px;
+  margin-bottom: 44px;
 }
 
 .gallery-item {
@@ -221,13 +227,18 @@ a:hover {
 .gallery.vertical .gallery-item .image-description {
   margin-top: 0;
   text-align: center;
-  color: var(--color-ink);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-muted);
 }
 
 .gallery.vertical .gallery-item .image-title {
   text-align: center;
-  margin-bottom: 8px;
-  margin-top: 4px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  margin: 0 0 2px;
   color: var(--color-ink);
 }
 

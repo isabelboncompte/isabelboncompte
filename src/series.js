@@ -4,7 +4,7 @@
 export const series = {
   picorandan: { json: 'picorandan', title: 'Picorandan', inMenu: true },
   naturesmortes: { json: 'natures_mortes', title: 'Natures Mortes', inMenu: true },
-  retratsifigura: { json: 'retratsifigura', title: 'Retrats i Figura', inMenu: true },
+  retratsifigura: { json: 'retratsifigura', title: 'Retrats i Figura', inMenu: true, cover: "/assets/obra/Retrats/Maria a l'hivern.jpg" },
   mursicamins: { json: 'murs_i_camins', title: 'Murs i Camins', inMenu: true },
   donesavançant: { json: 'dones_avançant', title: 'Dones Avançant', inMenu: true },
   botanica: { json: 'botanica', title: 'Botànica', inMenu: true },

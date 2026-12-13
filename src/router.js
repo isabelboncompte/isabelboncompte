@@ -15,6 +15,11 @@ const routes = [
     component: () => import('./views/Ceramica.vue')
   },
   {
+    path: '/obra',
+    name: 'Obra',
+    component: () => import('./views/ObraIndex.vue')
+  },
+  {
     path: '/obra/:slug',
     name: 'obra-serie',
     component: () => import('./views/ObraSerie.vue'),

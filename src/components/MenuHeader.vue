@@ -14,17 +14,8 @@
           <b-navbar-item tag="router-link" :to="{ path: '/ceramica' }">
             {{ t('nav.botiga') }}
           </b-navbar-item>
-          <b-navbar-item tag="div">
-            <b-navbar-dropdown :label="t('nav.obra')" right=false dropdownClass="custom-submenu">
-              <b-navbar-item
-                v-for="(item, index) in menu"
-                :key="index"
-                :value="item.to"
-                @click="$router.push(item.to)"
-              >
-              {{ item.label }}
-              </b-navbar-item>
-            </b-navbar-dropdown>
+          <b-navbar-item tag="router-link" :to="{ path: '/obra' }">
+            {{ t('nav.obra') }}
           </b-navbar-item>
           <b-navbar-item tag="router-link" :to="{ path: '/biografia' }">
             {{ t('nav.biografia') }}
@@ -46,13 +37,11 @@
   </template>
   
   <script>
-import { menuItems } from '../series.js'
 import { t, locale, setLocale, LOCALES } from '../i18n.js'
 
 export default {
   data() {
     return {
-      menu: menuItems,
       LOCALES,
     }
   },
