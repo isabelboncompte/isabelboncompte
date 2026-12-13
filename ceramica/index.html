@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revisió del fons de ceràmica</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#3a3a3a;color:#eee;font:15px/1.4 system-ui,sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;gap:14px;align-items:center;padding:8px 14px;background:#222;flex-wrap:wrap}
+header b{font-size:17px}
+#meta{color:#bbb}
+#state{padding:2px 10px;border-radius:12px;background:#555}
+#state.ok{background:#2e7d32}#state.no{background:#c62828}
+.sp{flex:1}
+select,button{font:inherit;color:#eee;background:#444;border:1px solid #666;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{background:#555}
+#stage{flex:1;display:flex;gap:10px;padding:10px;min-height:0}
+.pane{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane span{text-align:center;color:#ccc;font-size:12px;letter-spacing:.1em;padding-bottom:4px}
+.pane img{flex:1;min-height:0;width:100%;object-fit:contain}
+.flip #paneA{display:none}
+footer{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;background:#222;flex-wrap:wrap}
+#ok{background:#2e7d32;border-color:#2e7d32;font-size:17px;padding:10px 26px}
+#no{background:#c62828;border-color:#c62828;font-size:17px;padding:10px 26px}
+#bar{height:5px;background:#111}#bar i{display:block;height:100%;background:#2e7d32}
+#help{color:#999;font-size:12px}
+dialog{background:#222;color:#eee;border:1px solid #666;border-radius:8px;max-width:720px;width:90%}
+textarea{width:100%;height:240px;background:#111;color:#eee;border:1px solid #555;font:13px monospace}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<b id="title"></b><span id="meta"></span><span id="state"></span>
+<span class="sp"></span>
+<select id="section"></select>
+<button id="pending">Següent pendent (N)</button>
+<button id="mode">Mode alternar (S)</button>
+<button id="result">Resultat</button>
+</header>
+<div id="bar"><i></i></div>
+<div id="stage">
+<div class="pane" id="paneA"><span>ABANS</span><img id="imgA" alt="abans"></div>
+<div class="pane" id="paneB"><span id="labB">DESPRÉS</span><img id="imgB" alt="després"></div>
+</div>
+<footer>
+<button id="prev">← Anterior</button>
+<button id="no">Rebutja (R)</button>
+<button id="ok">Aprova (A)</button>
+<button id="next">Següent →</button>
+<button id="okSection">Aprova la resta de la secció</button>
+<span id="help">Mode alternar: mantén Espai per veure l'ABANS al mateix lloc</span>
+</footer>
+</div>
+<dialog id="dlg">
+<p id="counts"></p>
+<textarea id="out" readonly></textarea>
+<p><button id="copy">Copia</button> <button id="close">Tanca</button> <button id="reset">Esborra totes les decisions</button></p>
+</dialog>
+<script>
+const ITEMS = [{"n": 1, "section": "Ceràmica", "name": "Barbes de frare I", "kind": "painting", "path": "src/assets/obra/Ceràmica/Barbes de frare I.jpg"}, {"n": 2, "section": "Ceràmica", "name": "Barbes de frare II", "kind": "painting", "path": "src/assets/obra/Ceràmica/Barbes de frare II.jpg"}, {"n": 3, "section": "Ceràmica", "name": "Barbes de frare III", "kind": "painting", "path": "src/assets/obra/Ceràmica/Barbes de frare III.jpg"}, {"n": 4, "section": "Ceràmica", "name": "Bol I", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol I.jpg"}, {"n": 5, "section": "Ceràmica", "name": "Bol II A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol II A.jpg"}, {"n": 6, "section": "Ceràmica", "name": "Bol II", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol II.jpg"}, {"n": 7, "section": "Ceràmica", "name": "Bol III A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol III A.jpg"}, {"n": 8, "section": "Ceràmica", "name": "Bol III B", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol III B.jpg"}, {"n": 9, "section": "Ceràmica", "name": "Bol III", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol III.jpg"}, {"n": 10, "section": "Ceràmica", "name": "Bol IV A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol IV A.jpg"}, {"n": 11, "section": "Ceràmica", "name": "Bol IV", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol IV.jpg"}, {"n": 12, "section": "Ceràmica", "name": "Bol de porcellana", "kind": "painting", "path": "src/assets/obra/Ceràmica/Bol de porcellana.jpg"}, {"n": 13, "section": "Ceràmica", "name": "Càntir A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Càntir A.jpg"}, {"n": 14, "section": "Ceràmica", "name": "Càntir B", "kind": "painting", "path": "src/assets/obra/Ceràmica/Càntir B.jpg"}, {"n": 15, "section": "Ceràmica", "name": "Càntir", "kind": "painting", "path": "src/assets/obra/Ceràmica/Càntir.jpg"}, {"n": 16, "section": "Ceràmica", "name": "Còdol", "kind": "painting", "path": "src/assets/obra/Ceràmica/Còdol.jpg"}, {"n": 17, "section": "Ceràmica", "name": "Gerro I A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro I A.jpg"}, {"n": 18, "section": "Ceràmica", "name": "Gerro I B", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro I B.jpg"}, {"n": 19, "section": "Ceràmica", "name": "Gerro I", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro I.jpg"}, {"n": 20, "section": "Ceràmica", "name": "Gerro II A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro II A.jpg"}, {"n": 21, "section": "Ceràmica", "name": "Gerro II", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro II.jpg"}, {"n": 22, "section": "Ceràmica", "name": "Gerro III A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro III A.jpg"}, {"n": 23, "section": "Ceràmica", "name": "Gerro III", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro III.jpg"}, {"n": 24, "section": "Ceràmica", "name": "Gerro IV A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro IV A.jpg"}, {"n": 25, "section": "Ceràmica", "name": "Gerro IV", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro IV.jpg"}, {"n": 26, "section": "Ceràmica", "name": "Gerro V A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro V A.jpg"}, {"n": 27, "section": "Ceràmica", "name": "Gerro V", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro V.jpg"}, {"n": 28, "section": "Ceràmica", "name": "Gerro VI A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro VI A.jpg"}, {"n": 29, "section": "Ceràmica", "name": "Gerro VI", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro VI.jpg"}, {"n": 30, "section": "Ceràmica", "name": "Gerro VII", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro VII.jpg"}, {"n": 31, "section": "Ceràmica", "name": "Gerro", "kind": "painting", "path": "src/assets/obra/Ceràmica/Gerro.jpg"}, {"n": 32, "section": "Ceràmica", "name": "Joc de taula I", "kind": "painting", "path": "src/assets/obra/Ceràmica/Joc de taula I.jpg"}, {"n": 33, "section": "Ceràmica", "name": "Joc de taula II", "kind": "painting", "path": "src/assets/obra/Ceràmica/Joc de taula II.jpg"}, {"n": 34, "section": "Ceràmica", "name": "Manatí", "kind": "painting", "path": "src/assets/obra/Ceràmica/Manatí.jpg"}, {"n": 35, "section": "Ceràmica", "name": "Meler", "kind": "painting", "path": "src/assets/obra/Ceràmica/Meler.jpg"}, {"n": 36, "section": "Ceràmica", "name": "Pedres", "kind": "painting", "path": "src/assets/obra/Ceràmica/Pedres.jpg"}, {"n": 37, "section": "Ceràmica", "name": "Plat", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plat.jpg"}, {"n": 38, "section": "Ceràmica", "name": "Plàtera I", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plàtera I.jpg"}, {"n": 39, "section": "Ceràmica", "name": "Plàtera II A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plàtera II A.jpg"}, {"n": 40, "section": "Ceràmica", "name": "Plàtera II", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plàtera II.jpg"}, {"n": 41, "section": "Ceràmica", "name": "Plàtera III A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plàtera III A.jpg"}, {"n": 42, "section": "Ceràmica", "name": "Plàtera III B", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plàtera III B.jpg"}, {"n": 43, "section": "Ceràmica", "name": "Plàtera III C", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plàtera III C.jpg"}, {"n": 44, "section": "Ceràmica", "name": "Plàtera III", "kind": "painting", "path": "src/assets/obra/Ceràmica/Plàtera III.jpg"}, {"n": 45, "section": "Ceràmica", "name": "Pot I A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Pot I A.jpg"}, {"n": 46, "section": "Ceràmica", "name": "Pot I B", "kind": "painting", "path": "src/assets/obra/Ceràmica/Pot I B.jpg"}, {"n": 47, "section": "Ceràmica", "name": "Pot I C", "kind": "painting", "path": "src/assets/obra/Ceràmica/Pot I C.jpg"}, {"n": 48, "section": "Ceràmica", "name": "Pot I", "kind": "painting", "path": "src/assets/obra/Ceràmica/Pot I.jpg"}, {"n": 49, "section": "Ceràmica", "name": "Pot II A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Pot II A.jpg"}, {"n": 50, "section": "Ceràmica", "name": "Pot II", "kind": "painting", "path": "src/assets/obra/Ceràmica/Pot II.jpg"}, {"n": 51, "section": "Ceràmica", "name": "Tetera I A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Tetera I A.jpg"}, {"n": 52, "section": "Ceràmica", "name": "Tetera I B", "kind": "painting", "path": "src/assets/obra/Ceràmica/Tetera I B.jpg"}, {"n": 53, "section": "Ceràmica", "name": "Tetera I", "kind": "painting", "path": "src/assets/obra/Ceràmica/Tetera I.jpg"}, {"n": 54, "section": "Ceràmica", "name": "Tetera II A", "kind": "painting", "path": "src/assets/obra/Ceràmica/Tetera II A.jpg"}, {"n": 55, "section": "Ceràmica", "name": "Tetera II B", "kind": "painting", "path": "src/assets/obra/Ceràmica/Tetera II B.jpg"}, {"n": 56, "section": "Ceràmica", "name": "Tetera II", "kind": "painting", "path": "src/assets/obra/Ceràmica/Tetera II.jpg"}];
+const KEY = "ceramica-fons-v1";
+const KIND = {paper: "paper blanc", dark: "paper negre", painting: "pintura / objecte"};
+let dec = JSON.parse(localStorage.getItem(KEY) || "{}");
+let i = 0, flip = false, held = false;
+const $ = id => document.getElementById(id);
+const src = (n, t) => "img/" + String(n).padStart(3, "0") + t + ".jpg";
+const sections = [...new Set(ITEMS.map(x => x.section))];
+$("section").innerHTML = sections.map(s => `<option>${s}</option>`).join("");
+function save() { localStorage.setItem(KEY, JSON.stringify(dec)); }
+function show() {
+  const it = ITEMS[i];
+  $("title").textContent = it.name;
+  $("meta").textContent = `${it.n} / ${ITEMS.length} · ${it.section} · ${KIND[it.kind]}`;
+  const d = dec[it.n];
+  $("state").textContent = d === "ok" ? "aprovada" : d === "no" ? "rebutjada" : "pendent";
+  $("state").className = d || "";
+  $("imgA").src = src(it.n, "a");
+  $("imgB").src = src(it.n, flip && held ? "a" : "b");
+  $("labB").textContent = flip && held ? "ABANS" : "DESPRÉS";
+  $("section").value = it.section;
+  $("stage").className = flip ? "flip" : "";
+  $("mode").textContent = flip ? "Mode costat a costat (S)" : "Mode alternar (S)";
+  const done = ITEMS.filter(x => dec[x.n]).length;
+  document.querySelector("#bar i").style.width = (100 * done / ITEMS.length) + "%";
+  for (const k of [1, 2]) if (ITEMS[i + k]) { new Image().src = src(ITEMS[i + k].n, "a"); new Image().src = src(ITEMS[i + k].n, "b"); }
+}
+function go(k) { i = Math.max(0, Math.min(ITEMS.length - 1, k)); show(); }
+function decide(v) { dec[ITEMS[i].n] = v; save(); if (i < ITEMS.length - 1) go(i + 1); else { show(); result(); } }
+function nextPending() {
+  for (let k = 1; k <= ITEMS.length; k++) { const j = (i + k) % ITEMS.length; if (!dec[ITEMS[j].n]) return go(j); }
+  result();
+}
+function result() {
+  const no = ITEMS.filter(x => dec[x.n] === "no"), ok = ITEMS.filter(x => dec[x.n] === "ok");
+  const pend = ITEMS.length - no.length - ok.length;
+  $("counts").textContent = `Aprovades ${ok.length} · Rebutjades ${no.length} · Pendents ${pend}`;
+  $("out").value = `aprovades: ${ok.length}\nrebutjades: ${no.length}\npendents: ${pend}\n` +
+    `rebutjades (números): ${no.map(x => x.n).join(", ")}\n` +
+    `pendents (números): ${ITEMS.filter(x => !dec[x.n]).map(x => x.n).join(", ")}\n\n` +
+    no.map(x => `${x.n}\t${x.section}/${x.name}`).join("\n");
+  $("dlg").showModal();
+}
+$("ok").onclick = () => decide("ok");
+$("no").onclick = () => decide("no");
+$("prev").onclick = () => go(i - 1);
+$("next").onclick = () => go(i + 1);
+$("pending").onclick = nextPending;
+$("mode").onclick = () => { flip = !flip; show(); };
+$("result").onclick = result;
+$("close").onclick = () => $("dlg").close();
+$("copy").onclick = () => { $("out").select(); navigator.clipboard.writeText($("out").value); };
+$("reset").onclick = () => { if (confirm("Esborrar totes les decisions?")) { dec = {}; save(); $("dlg").close(); go(0); } };
+$("section").onchange = e => go(ITEMS.findIndex(x => x.section === e.target.value));
+$("okSection").onclick = () => {
+  const s = ITEMS[i].section;
+  ITEMS.forEach(x => { if (x.section === s && !dec[x.n]) dec[x.n] = "ok"; });
+  save(); nextPending();
+};
+document.addEventListener("keydown", e => {
+  if ($("dlg").open) return;
+  const k = e.key.toLowerCase();
+  if (k === "a") decide("ok");
+  else if (k === "r") decide("no");
+  else if (k === "arrowright") go(i + 1);
+  else if (k === "arrowleft") go(i - 1);
+  else if (k === "n") nextPending();
+  else if (k === "s") { flip = !flip; show(); }
+  else if (k === " ") { e.preventDefault(); if (!held) { held = true; show(); } }
+});
+document.addEventListener("keyup", e => { if (e.key === " ") { held = false; show(); } });
+const first = ITEMS.findIndex(x => !dec[x.n]);
+go(first < 0 ? 0 : first);
+</script>
+</body>
+</html>
