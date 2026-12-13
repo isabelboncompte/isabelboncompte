@@ -56,8 +56,9 @@ export default {
 .series-tile img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center bottom;
   transition: opacity 0.2s ease-in-out;
 }
 
