@@ -7,7 +7,7 @@
 
     <div class="row">
       <div class="column text-column">
-        <h2 class="title is-2 has-text-centered">{{ t('home.quisoc') }}</h2>
+        <h2 class="about-title">{{ t('home.quisoc') }}</h2>
         <p>{{ t('home.intro') }}</p>
         <p class="mt-4">{{ t('home.linies') }}</p>
         <p>{{ t('home.linia1') }}</p>
@@ -41,10 +41,21 @@ export default {
   letter-spacing: 0.06em;
 }
 
+.about-title {
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: 1.5rem;
+}
+
 .row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto 3rem;
 }
 
 .column {
@@ -56,7 +67,7 @@ export default {
 }
 
 .image-column img {
-  max-height: 70vh;
+  max-height: 60vh;
   width: auto;
   margin: 0 auto;
   display: block;
