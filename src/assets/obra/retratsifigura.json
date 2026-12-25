@@ -1,5 +1,140 @@
 [
       {
+        "image": "/assets/obra/Retrats/Descansant sobre fons negre.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Descansant sobre fons negre"
+      },
+      {
+        "image": "/assets/obra/Retrats/Recollida.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Recollida"
+      },
+      {
+        "image": "/assets/obra/Retrats/Recollida (detall).jpg",
+        "size": null,
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Recollida (detall)"
+      },
+      {
+        "image": "/assets/obra/Retrats/Recollida (detall 2).jpg",
+        "size": null,
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Recollida (detall 2)"
+      },
+      {
+        "image": "/assets/obra/Retrats/Elle.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Elle"
+      },
+      {
+        "image": "/assets/obra/Retrats/Pensant.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Pensant"
+      },
+      {
+        "image": "/assets/obra/Retrats/Es gira.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Es gira"
+      },
+      {
+        "image": "/assets/obra/Retrats/Recolzada en ella.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Recolzada en ella"
+      },
+      {
+        "image": "/assets/obra/Retrats/Esquena.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2026,
+        "name": "Esquena"
+      },
+      {
+        "image": "/assets/obra/Retrats/Manu.jpg",
+        "size": {
+          "width": 38,
+          "height": 47,
+          "depth": null
+        },
+        "technique": "Oli sobre cartró",
+        "year": 2025,
+        "name": "Manu"
+      },
+      {
+        "image": "/assets/obra/Retrats/Manu amb el vestit de floretes.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre cartró",
+        "year": 2025,
+        "name": "Manu amb el vestit de floretes"
+      },
+      {
+        "image": "/assets/obra/Retrats/Recolzada al respatller.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre llenç",
+        "year": 2025,
+        "name": "Recolzada al respatller"
+      },
+      {
+        "image": "/assets/obra/Retrats/Esperant.jpg",
+        "size": {
+          "width": 65,
+          "height": 81,
+          "depth": null
+        },
+        "technique": "Oli sobre cartró",
+        "year": 2025,
+        "name": "Esperant"
+      },
+      {
         "image": "/assets/obra/Retrats/Manu I.jpg",
         "size": {
           "width": 65,

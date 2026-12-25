@@ -1,5 +1,27 @@
 [
     {
+      "image": "/assets/obra/Miscel·lània/La patadecabra d'en Gabriel.jpg",
+      "size": {
+        "width": 20,
+        "height": 20,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2026,
+      "name": "La patadecabra d'en Gabriel"
+    },
+    {
+      "image": "/assets/obra/Miscel·lània/Casa de les il·lusions.jpg",
+      "size": {
+        "width": 10,
+        "height": 15,
+        "depth": null
+      },
+      "technique": "Aquarel·la sobre paper",
+      "year": 2025,
+      "name": "Casa de les il·lusions"
+    },
+    {
       "image": "/assets/obra/Miscel·lània/Tres roses.jpg",
       "size": {
         "width": "28",

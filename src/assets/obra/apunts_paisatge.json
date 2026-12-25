@@ -1,5 +1,16 @@
 [
     {
+      "image": "/assets/obra/Apunts paisatge/Camps d'ordi (oli sobre fusta).jpg",
+      "size": {
+        "width": 73,
+        "height": 51,
+        "depth": null
+      },
+      "technique": "Oli sobre fusta",
+      "year": 2026,
+      "name": "Camps d'ordi"
+    },
+    {
       "image": "/assets/obra/Apunts paisatge/Camps d'ordi.jpg",
       "size": {
         "width": 150,
